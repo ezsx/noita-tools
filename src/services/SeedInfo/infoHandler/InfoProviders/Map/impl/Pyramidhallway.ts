@@ -331,30 +331,6 @@ class Pyramidhallway extends Base {
   spawn_unique_enemy3(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
-  spawn_ghostlamp(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_candles(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_potion_altar(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_potions(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_apparition(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_heart(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wands(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_portal(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
   spawn_end_portal(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
@@ -367,26 +343,10 @@ class Pyramidhallway extends Base {
   spawn_all_perks(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
-  spawn_wand_trap(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wand_trap_ignite(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wand_trap_electricity_source(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wand_trap_electricity(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_moon(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_collapse(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
   init(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
+    this.LoadPixelScene("data/biome_impl/pyramid/hallway.png", "data/biome_impl/pyramid/hallway_visual.png", x, y, "", true);
+    // LoadBackgroundSprite pyramid hallway layers are visual-only.
+  
   }
   spawn_statues(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
@@ -403,9 +363,7 @@ class Pyramidhallway extends Base {
   spawn_ghost_crystal(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
-  spawn_crawlers(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
+  spawn_crawlers(x: number, y: number) {}
   spawn_pressureplates(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }

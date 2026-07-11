@@ -53,9 +53,7 @@ class Mountainhall extends Base {
     },
   ];
 
-  spawn_small_enemies(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
+  spawn_small_enemies(x: number, y: number) {}
   spawn_big_enemies(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
@@ -89,30 +87,8 @@ class Mountainhall extends Base {
   spawn_unique_enemy3(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
-  spawn_ghostlamp(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_candles(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_potion_altar(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_potions(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_apparition(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_heart(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wands(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_portal(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
+  spawn_potions(x: number, y: number) {}
+  spawn_wands(x: number, y: number) {}
   spawn_end_portal(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
@@ -125,26 +101,26 @@ class Mountainhall extends Base {
   spawn_all_perks(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
-  spawn_wand_trap(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wand_trap_ignite(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wand_trap_electricity_source(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wand_trap_electricity(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_moon(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_collapse(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
   init(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
+    // GameGetIsGamepadConnected() only switches the background sprite
+    this.LoadPixelScene(
+      "data/biome_impl/mountain/hall.png",
+      "data/biome_impl/mountain/hall_visual.png",
+      x,
+      y,
+      "data/biome_impl/mountain/hall_background.png",
+      true
+    );
+
+    this.LoadPixelScene("data/biome_impl/mountain/hall_instructions.png", "", x, y, "", true);
+
+    this.LoadPixelScene("data/biome_impl/mountain/hall_b.png", "data/biome_impl/mountain/hall_b_visual.png", x, y + 512, "", true);
+    this.LoadPixelScene("data/biome_impl/mountain/hall_br.png", "data/biome_impl/mountain/hall_br_visual.png", x + 512, y + 512, "", true);
+    this.LoadPixelScene("data/biome_impl/mountain/hall_r.png", "data/biome_impl/mountain/hall_r_visual.png", x + 512, y, "", true);
+    this.LoadPixelScene("data/biome_impl/mountain/hall_bottom.png", "", x - 512, y + 512, "", true);
+    this.LoadPixelScene("data/biome_impl/mountain/hall_bottom_2.png", "", x + 552, y + 512, "", true);
+
+    // load_verlet_rope_* calls omitted: cosmetic rope entities, not part of the material map
   }
   spawn_crate(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);

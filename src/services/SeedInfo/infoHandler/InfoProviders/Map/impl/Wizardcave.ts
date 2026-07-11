@@ -590,12 +590,8 @@ class Wizardcave extends Base {
   spawn_lamp(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
-  load_pixel_scene(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  load_pixel_scene2(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
+  load_pixel_scene(x: number, y: number) {}
+  load_pixel_scene2(x: number, y: number) {}
   spawn_unique_enemy(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
@@ -603,30 +599,6 @@ class Wizardcave extends Base {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
   spawn_unique_enemy3(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_ghostlamp(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_candles(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_potion_altar(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_potions(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_apparition(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_heart(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wands(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_portal(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
   spawn_end_portal(x: number, y: number) {
@@ -641,42 +613,12 @@ class Wizardcave extends Base {
   spawn_all_perks(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
-  spawn_wand_trap(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wand_trap_ignite(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wand_trap_electricity_source(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wand_trap_electricity(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_moon(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_collapse(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  init(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_statues(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  load_pixel_scene3(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  load_pixel_scene4(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  load_pixel_scene5(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  load_pixel_scene5b(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
+  init(x: number, y: number) {}
+  spawn_statues(x: number, y: number) {}
+  load_pixel_scene3(x: number, y: number) {}
+  load_pixel_scene4(x: number, y: number) {}
+  load_pixel_scene5(x: number, y: number) {}
+  load_pixel_scene5b(x: number, y: number) {}
   spawn_lamp2(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
@@ -686,9 +628,7 @@ class Wizardcave extends Base {
   spawn_ghost_crystal(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
-  spawn_crawlers(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
+  spawn_crawlers(x: number, y: number) {}
   spawn_pressureplates(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
@@ -704,24 +644,18 @@ class Wizardcave extends Base {
   spawn_bones(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
-  load_beam(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
+  load_beam(x: number, y: number) {}
   load_background_scene(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
   load_small_background_scene(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
-  load_cavein(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
+  load_cavein(x: number, y: number) {}
   spawn_vines(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
-  spawn_statue_back(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
+  spawn_statue_back(x: number, y: number) {}
   spawn_shopitem(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }

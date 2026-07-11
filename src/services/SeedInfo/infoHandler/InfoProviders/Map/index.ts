@@ -213,13 +213,12 @@ export class MapInfoProvider extends InfoProvider {
       // if fits and doesn't encroach onto other biomes
       const r = gx + Math.floor(impl.w / 10) * 10;
       const b = gy + Math.floor(impl.h / 10) * 10;
-      // TODO: handle LoadPixelScene where it draws outside of the chunks
-      // ex: Holy Mountains and spawn_altar_top
       if (
-        this.inOtherBiome(color, gx, gy) ||
-        this.inOtherBiome(color, r, gy) ||
-        this.inOtherBiome(color, gx, b) ||
-        this.inOtherBiome(color, r, b)
+        !skip_biome_checks &&
+        (this.inOtherBiome(color, gx, gy) ||
+          this.inOtherBiome(color, r, gy) ||
+          this.inOtherBiome(color, gx, b) ||
+          this.inOtherBiome(color, r, b))
       ) {
         return;
       }
@@ -298,6 +297,7 @@ export class MapInfoProvider extends InfoProvider {
     try {
       const g = this.randoms.GetGlobalPos(x, y);
       mapImplementation.init(g.get(0), g.get(1), 512, 512);
+      const wangHits: Array<{ funcName: string; gx: number; gy: number }> = [];
       mh.iterateMap(x, y, (gx, gy, c) => {
         const funcName = mapData.config!.spawnFunctions.get(c);
         if (!funcName) {
@@ -314,9 +314,12 @@ export class MapInfoProvider extends InfoProvider {
           gy,
           type: InterestType.Wang,
         });
-        mapImplementation.handle(funcName, gx, gy, 10, 10, false);
+        wangHits.push({ funcName, gx, gy });
         return 1;
       });
+      for (const { funcName, gx, gy } of wangHits) {
+        mapImplementation.handle(funcName, gx, gy, 10, 10, false);
+      }
     } catch (e) {
       console.error("Iteration error: ");
       console.error(e);
@@ -342,10 +345,11 @@ export class MapInfoProvider extends InfoProvider {
     }
     const flatRandomMaterials = [randomMaterials.length, ...randomMaterials.flat()];
     const randomMaterialsPtr = this.randoms.Module._malloc(flatRandomMaterials.length * 4);
+    // pointer is signed i32 (negative above 2GB); view length is in ELEMENTS, not bytes
     const randomMatData = new Uint32Array(
       this.randoms.Module.HEAPU32.buffer,
-      randomMaterialsPtr,
-      flatRandomMaterials.length * 4,
+      randomMaterialsPtr >>> 0,
+      flatRandomMaterials.length,
     );
     randomMatData.set(flatRandomMaterials);
 
@@ -372,13 +376,14 @@ export class MapInfoProvider extends InfoProvider {
       },
       getMapImageData: function () {
         const resImgData = self.imageActions.ImageData(w, h);
-        resImgData.data.set(new Uint8ClampedArray(self.randoms.Module.HEAPU8.buffer, mh.map, 4 * w * h));
+        // embind exposes pointers as signed i32 - force unsigned so buffers above 2GB work
+        resImgData.data.set(new Uint8ClampedArray(self.randoms.Module.HEAPU8.buffer, mh.map >>> 0, 4 * w * h));
         return resImgData;
       },
       getBigMapImageData: function () {
         const areaMapToScaleID = self.imageActions.ImageData(w * 10, h * 10);
         areaMapToScaleID.data.set(
-          new Uint8ClampedArray(self.randoms.Module.HEAPU8.buffer, mh.bigMap, 4 * w * h * 10 * 10),
+          new Uint8ClampedArray(self.randoms.Module.HEAPU8.buffer, mh.bigMap >>> 0, 4 * w * h * 10 * 10),
         );
         return areaMapToScaleID;
       },

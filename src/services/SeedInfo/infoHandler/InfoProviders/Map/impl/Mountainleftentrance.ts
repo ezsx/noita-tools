@@ -185,30 +185,8 @@ class Mountainleftentrance extends Base {
   spawn_unique_enemy3(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
-  spawn_ghostlamp(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_candles(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_potion_altar(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_potions(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_apparition(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_heart(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wands(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_portal(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
+  spawn_potions(x: number, y: number) {}
+  spawn_wands(x: number, y: number) {}
   spawn_end_portal(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
@@ -221,26 +199,19 @@ class Mountainleftentrance extends Base {
   spawn_all_perks(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
   }
-  spawn_wand_trap(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wand_trap_ignite(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wand_trap_electricity_source(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_wand_trap_electricity(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_moon(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
-  spawn_collapse(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
   init(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
+    this.LoadPixelScene("data/biome_impl/mountain/left_entrance_bottom.png", "", x, y + 512, "", true);
+    this.LoadPixelScene("data/biome_impl/mountain/left_stub_edge.png", "", x, y + 512, "", true);
+
+    // GameGetIsGamepadConnected() only switches the background sprite
+    this.LoadPixelScene(
+      "data/biome_impl/mountain/left_entrance.png",
+      "data/biome_impl/mountain/left_entrance_visual.png",
+      x,
+      y,
+      "data/biome_impl/mountain/left_entrance_background.png",
+      true
+    );
   }
   spawn_trees(x: number, y: number) {
     this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);

@@ -299,7 +299,8 @@ export const genRandom = async (Module: IRandomModule) => {
       data.push(parseInt(key, 16), parseInt(String(value), 16));
     }
     const ptr = Module._malloc(data.length * 4);
-    new Uint32Array(Module.HEAPU32.buffer, ptr, data.length).set(data);
+    // pointer is signed i32 - force unsigned so buffers above 2GB work
+    new Uint32Array(Module.HEAPU32.buffer, ptr >>> 0, data.length).set(data);
     return {
       ptr,
       delete: () => Module._free(ptr),

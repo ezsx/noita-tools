@@ -77,6 +77,37 @@ const rgbaToInt = (r: number, g: number, b: number, a: number) => r * 0x1000000 
 
 const allocationPtr = (allocation: number | WasmAllocation) => Number(allocation);
 
+const floorDiv = (a: number, b: number) => {
+  const q = Math.trunc(a / b);
+  const r = a % b;
+  return r !== 0 && (a < 0) !== (b < 0) ? q - 1 : q;
+};
+
+const positiveMod = (a: number, b: number) => ((a % b) + b) % b;
+
+const tileToWorldCoordinates = (chunkBaseX: number, chunkBaseY: number, tileX: number, tileY: number) => {
+  const chunkSize = 512;
+  const tileSize = 10;
+  const smallChunk = 51;
+  const chunkSpan = 5;
+
+  const div5offX = chunkSpan * chunkSize * floorDiv(chunkBaseX - WORLD_OFFSET_X, chunkSpan);
+  const mod5offX = positiveMod(chunkBaseX - WORLD_OFFSET_X, chunkSpan);
+  const worldBaseX = div5offX + mod5offX * smallChunk * tileSize;
+
+  const div5offY = chunkSpan * chunkSize * floorDiv(chunkBaseY - WORLD_OFFSET_Y, chunkSpan);
+  const mod5offY = positiveMod(chunkBaseY - WORLD_OFFSET_Y, chunkSpan);
+  let worldBaseY = div5offY + mod5offY * smallChunk * tileSize;
+  if (mod5offY > 0) {
+    worldBaseY += tileSize;
+  }
+
+  return {
+    gx: worldBaseX + tileX * tileSize - 5,
+    gy: worldBaseY + tileY * tileSize - 13,
+  };
+};
+
 const base64Bytes = (value: string) => {
   const payload = value.includes(",") ? value.slice(value.indexOf(",") + 1) : value;
   if (!payload) {
@@ -98,7 +129,8 @@ const base64Bytes = (value: string) => {
 export const loadMapWasmModule = async (source: WasmSource = defaultWasmUrl()): Promise<IRandomModule> => {
   const wasm = await loadWasmExports<MapWasmExports>(source);
   wasm._initialize();
-  const malloc = (size: number) => wasm.malloc(size);
+  // wasm i32 pointer returns read as SIGNED in JS - normalize so buffers above 2GB work
+  const malloc = (size: number) => wasm.malloc(size) >>> 0;
   const free = (ptr: number) => wasm.free(ptr);
   const imageCache = new Map<string, number>();
 
@@ -149,8 +181,8 @@ export const loadMapWasmModule = async (source: WasmSource = defaultWasmUrl()): 
         worldX,
         worldY,
       );
-      this.map = wasm.MapHandlerMapPtr(this.handle);
-      this.bigMap = wasm.MapHandlerBigMapPtr(this.handle);
+      this.map = wasm.MapHandlerMapPtr(this.handle) >>> 0;
+      this.bigMap = wasm.MapHandlerBigMapPtr(this.handle) >>> 0;
     }
 
     delete() {
@@ -164,10 +196,10 @@ export const loadMapWasmModule = async (source: WasmSource = defaultWasmUrl()): 
     }
 
     iterateMap(x: number, y: number, cb: (gx: number, gy: number, color: number) => void) {
-      const gx = wasm.GetGlobalPosX(x, y);
-      const gy = wasm.GetGlobalPosY(x, y);
       const cw = wasm.GetWidthFromPixRaw(x, x + 1);
       const ch = wasm.GetWidthFromPixRaw(y, y + 1);
+      const chunkBaseX = this.internalWorldX + WORLD_OFFSET_X;
+      const chunkBaseY = this.internalWorldY + WORLD_OFFSET_Y;
       const dw = wasm.GetWidthFromPixRaw(this.internalWorldX + WORLD_OFFSET_X, x);
       const dh = wasm.GetWidthFromPixRaw(this.internalWorldY + WORLD_OFFSET_Y, y);
       const heap = new Uint8Array(wasm.memory.buffer);
@@ -179,7 +211,8 @@ export const loadMapWasmModule = async (source: WasmSource = defaultWasmUrl()): 
           if (color === 0xff || color === 0xffffffff) {
             continue;
           }
-          cb(gx + px * 10, gy + py * 10, color);
+          const { gx, gy } = tileToWorldCoordinates(chunkBaseX, chunkBaseY, dw + px, dh + py);
+          cb(gx, gy, color);
         }
       }
     }

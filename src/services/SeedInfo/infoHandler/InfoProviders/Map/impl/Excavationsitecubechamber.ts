@@ -132,9 +132,7 @@ class Excavationsitecubechamber extends Base {
 
   spawn_small_enemies(x: number, y: number) {}
   spawn_big_enemies(x: number, y: number) {}
-  spawn_shopitem(x: number, y: number) {
-    this.warn(`$ TODO: AUTO_GEN not implemented for ${this.constructor.name}`);
-  }
+  spawn_shopitem(x: number, y: number) {}
   spawn_props(x: number, y: number) {}
   spawn_lamp(x: number, y: number) {
     this.spawn(this.g_lamp, x, y, 0, 20);

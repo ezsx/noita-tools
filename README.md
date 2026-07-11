@@ -1,5 +1,10 @@
 # Noitool
 
+> Seedforge compatibility branch of
+> [TwoAbove/noita-tools](https://github.com/TwoAbove/noita-tools). The original
+> project and authors retain full credit; this branch carries the upstream MIT
+> license and a small set of map/WASM parity fixes used by Seedforge.
+
 A web app for many things Noita.
 
 It helps you get a specific seed for your specific needs.

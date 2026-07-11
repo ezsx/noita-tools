@@ -45,9 +45,11 @@ public:
 
 // This needs to be sorted for binary search
 static const unsigned long blockedColors[] = {
+    0x00ac64, // load_pixel_scene4
     0x00ac6e, // load_pixel_scene4_alt
     0x70d79e, // load_gunpowderpool_01
     0x70d79f, //???
+    0x70d7a0, // load_gunpowderpool_03
     0x70d7a1, // load_gunpowderpool_04
     0x7868ff, // load_gunpowderpool_02
     0xc35700, // load_oiltank
@@ -888,6 +890,13 @@ public:
       {
          for (int x = 0; x < img->width; x++)
          {
+            int targetX = px + x;
+            int targetY = py + y;
+            if (targetX < 0 || targetY < 0 || targetX >= width * 10 || targetY >= height * 10)
+            {
+               continue;
+            }
+
             unsigned long offset = getPos(img->width, img->channels, x, y);
             unsigned long pixel = getRGBAPixelColor(img->image, offset);
             bool isTransparent = isRGBATransparent(pixel);
@@ -906,7 +915,7 @@ public:
                   break;
                }
             }
-            setRGBAPixelColor(bigMap, width * 10, px + x, py + y, toColor);
+            setRGBAPixelColor(bigMap, width * 10, targetX, targetY, toColor);
          }
       }
    }

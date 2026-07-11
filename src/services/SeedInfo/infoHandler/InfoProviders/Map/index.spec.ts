@@ -1,4 +1,4 @@
-import { beforeAll, beforeEach, describe, it, expect } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, it, expect, vi } from "vitest";
 import fs from "fs";
 import path from "path";
 
@@ -9,6 +9,7 @@ import { loadImage as skiaLoadImage, Canvas, Image, ImageData } from "@napi-rs/c
 import pixelmatch from "pixelmatch";
 
 import { InterestType, MapInfoProvider } from "./index";
+import MapImplementations from "./MapImplementations";
 import { loadRandom } from "../../../../../testHelpers";
 
 import { createCanvas, getContext } from "../../../../imageActions/nodeImageActions";
@@ -329,6 +330,46 @@ describe("#getMap", () => {
     });
   });
 
+  describe("excavationsite wand altar census", () => {
+    let randoms: Awaited<ReturnType<typeof loadRandom>>;
+    let mapInfoProvider: MapInfoProvider;
+
+    beforeAll(async () => {
+      randoms = await loadRandom();
+      mapInfoProvider = new MapInfoProvider(randoms);
+      await mapInfoProvider.ready();
+    });
+
+    beforeEach(() => {
+      mapInfoProvider.clearCache();
+    });
+
+    it("finds only the game-census wand altars for seed 4461750", () => {
+      const expected = [
+        { gx: -1975, gy: 1809, item: "data/entities/items/wand_unshuffle_01.xml" },
+        { gx: -1485, gy: 1936, item: "data/entities/items/wand_level_02.xml" },
+        { gx: -105, gy: 1847, item: "data/entities/items/wand_level_02_better.xml" },
+      ];
+
+      randoms.SetWorldSeed(4461750);
+      const result = mapInfoProvider.provide(31, 17, 4461750)!;
+      const wandEntities = result.interestPoints!.points!
+        .filter(point => point.type === InterestType.Interest && point.item.includes("/wand_"))
+        .map(({ gx, gy, item }) => ({ gx, gy, item }));
+
+      expect(wandEntities).toHaveLength(expected.length);
+      for (const expectedWand of expected) {
+        const match = wandEntities.find(
+          wand =>
+            wand.item === expectedWand.item &&
+            Math.abs(wand.gx - expectedWand.gx) <= 2 &&
+            Math.abs(wand.gy - expectedWand.gy) <= 2,
+        );
+        expect(match).toBeDefined();
+      }
+    });
+  });
+
   describe("DrawImageData", () => {
     let randoms: Awaited<ReturnType<typeof loadRandom>>;
     let mapInfoProvider: MapInfoProvider;
@@ -518,4 +559,89 @@ describe("#getMap", () => {
       });
     });
   });
+
+  describe("LoadPixelScene biome checks", () => {
+    let randoms: Awaited<ReturnType<typeof loadRandom>>;
+    let mapInfoProvider: MapInfoProvider;
+    const colorHex = "d57917ff";
+    const color = parseInt(colorHex, 16);
+    const originalImplementation = MapImplementations[colorHex];
+
+    beforeAll(async () => {
+      randoms = await loadRandom();
+      mapInfoProvider = new MapInfoProvider(randoms);
+      await mapInfoProvider.ready();
+    });
+
+    beforeEach(() => {
+      mapInfoProvider.clearCache();
+      mapInfoProvider.biomeImpls = {
+        "test/scene.png": {
+          w: 20,
+          h: 20,
+          src: "scene-png",
+          f: [],
+        },
+      };
+      mapInfoProvider.maps = new Map([
+        [
+          color,
+          {
+            name: "coalmine",
+            config: { spawnFunctions: new Map() },
+          },
+        ],
+      ]);
+    });
+
+    afterEach(() => {
+      MapImplementations[colorHex] = originalImplementation;
+    });
+
+    it("draws and registers boundary scenes when skip_biome_checks is true", () => {
+      MapImplementations[colorHex] = class {
+        constructor(
+          _randoms,
+          private LoadPixelScene,
+        ) {}
+        init() {
+          this.LoadPixelScene("test/scene.png", "", 0, 0, "", true);
+        }
+        handle() {}
+      } as any;
+
+      const mh = fakeMapHandler();
+      const inOtherBiome = vi.spyOn(mapInfoProvider, "inOtherBiome").mockReturnValue(true);
+      const points = mapInfoProvider.getInterestPoints(mh as any, 34, 14, color);
+
+      expect(points).toContainEqual({ item: "test/scene.png", gx: 0, gy: 0, type: InterestType.PixelScene });
+      expect(mh.drawImageData).toHaveBeenCalledWith("test/scene.png", "scene-png", 0, 0, expect.anything());
+      expect(inOtherBiome).not.toHaveBeenCalled();
+    });
+
+    it("still skips boundary scenes when skip_biome_checks is false", () => {
+      MapImplementations[colorHex] = class {
+        constructor(
+          _randoms,
+          private LoadPixelScene,
+        ) {}
+        init() {
+          this.LoadPixelScene("test/scene.png", "", 0, 0, "", false);
+        }
+        handle() {}
+      } as any;
+
+      const mh = fakeMapHandler();
+      vi.spyOn(mapInfoProvider, "inOtherBiome").mockReturnValue(true);
+      const points = mapInfoProvider.getInterestPoints(mh as any, 34, 14, color);
+
+      expect(points).not.toContainEqual({ item: "test/scene.png", gx: 0, gy: 0, type: InterestType.PixelScene });
+      expect(mh.drawImageData).not.toHaveBeenCalled();
+    });
+  });
+});
+
+const fakeMapHandler = () => ({
+  drawImageData: vi.fn(),
+  iterateMap: vi.fn((_x, _y, cb) => cb(0, 0, 0x12345678)),
 });
